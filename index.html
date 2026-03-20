@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهنئة من مبرمجتكم نوره 🌙</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #27ae60;
+            --secondary-color: #f1c40f;
+            --pink-accent: #ff9ff3;
+            --bg-gradient: linear-gradient(135deg, #fff9db 0%, #ffec99 100%);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* تصميم البطاقة الرئيسية */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            border: 4px solid var(--secondary-color);
+            position: relative;
+            z-index: 10;
+            animation: bounceIn 1.2s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 0.9; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .icon { font-size: 4rem; margin-bottom: 10px; display: block; }
+        h1 { color: var(--primary-color); font-size: 2.2rem; margin: 10px 0; font-weight: 900; }
+        p { color: #444; font-size: 1.2rem; line-height: 1.6; margin-bottom: 30px; }
+
+        /* زر مفاجأة العيدية */
+        .gift-btn {
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .gift-btn:hover {
+            background: #e67e22;
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        /* توقيع نوره أسفل البطاقة */
+        .signature {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .signature strong { color: var(--pink-accent); font-weight: bold; }
+
+        /* --- تصميم النافذة المنبثقة (Modal) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none; /* مخفية افتراضياً */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .modal-overlay.show { display: flex; opacity: 1; }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            width: 80%;
+            border: 5px solid var(--pink-accent);
+            transform: translateY(-50px);
+            transition: transform 0.5s ease;
+        }
+
+        .modal-overlay.show .modal-content { transform: translateY(0); }
+
+        .modal-content h2 { color: var(--pink-accent); font-size: 1.8rem; margin-bottom: 15px; }
+        .modal-content p { font-size: 1.3rem; color: #333; line-height: 1.5; margin-bottom: 25px; }
+
+        .close-btn {
+            background: #eee;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <span class="icon">✨🌙✨</span>
+        <h1>عيدكم مبارك!</h1>
+        <p>كل عام وأنتم بألف خير، عساكم من عواده وتقبل الله طاعاتكم.</p>
+        
+        <button class="gift-btn" onclick="openEidiya()">🎁 مفاجأة العيدية 🎁</button>
+
+        <div class="signature">
+            بكل حب من مبرمجتكم: <strong>نوره 🫶🏻💗</strong>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="eidiyaModal">
+        <div class="modal-content">
+            <h2>🎉 العيدية وصلت! 🎉</h2>
+            <p>عيدكم سعيد يحلوين <br> عيديتكم من مبرمجتكم <br> <strong>نوره 🫶🏻💗</strong></p>
+            <button class="close-btn" onclick="closeModal()">شكراً نوره! 😊</button>
+        </div>
+    </div>
+
+    <script>
+        // دالة فتح العيدية
+        function openEidiya() {
+            // 1. إطلاق الأموال الوهمية
+            fireMoney();
+
+            // 2. إظهار الرسالة بعد تأخير بسيط (لإعطاء وقت للأموال)
+            setTimeout(() => {
+                document.getElementById('eidiyaModal').classList.add('show');
+            }, 500);
+        }
+
+        function closeModal() {
+            document.getElementById('eidiyaModal').classList.remove('show');
+        }
+
+        // دالة إطلاق أموال وهمية (دولارات)
+        function fireMoney() {
+            var duration = 4 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                // استخدام إيموجي الدولار
+                shapes: ['text'],
+                shapeOptions: {
+                  text: { value: ['💵', '💰', '💸'] }
+                },
+                scalar: 2 // حجم الإيموجي
+              });
+              confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                shapes: ['text'],
+                shapeOptions: {
+                  text: { value: ['💵', '💰', '💸'] }
+                },
+                scalar: 2
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+        }
+
+        // القصاصات العادية عند فتح الصفحة (اختياري، حذفت التكرار التلقائي ليظل التركيز على الزر)
+        window.onload = function() {
+            confetti({
+                particleCount: 80,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        };
+    </script>
+
+</body>
+</html>
